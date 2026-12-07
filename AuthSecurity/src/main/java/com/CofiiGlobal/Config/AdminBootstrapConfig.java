@@ -22,8 +22,8 @@ public class AdminBootstrapConfig {
         return args -> {
             if (repo.count() == 0) {
                 User admin = new User();
-                admin.setFirstname("System");
-                admin.setLastname("Admin");
+                admin.setFirstname("Udobi");
+                admin.setLastname("Ikechukwu");
                 admin.setUsername(adminUsername);
                 admin.setPassword(new BCryptPasswordEncoder(12).encode(adminPassword));
                 admin.setRole(Set.of(SystemRole.SUPER_ADMIN));

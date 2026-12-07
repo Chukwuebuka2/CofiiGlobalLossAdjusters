@@ -1,6 +1,7 @@
 package com.CofiiGlobal.Model;
 
 import java.util.Collection;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 import org.jspecify.annotations.Nullable;
@@ -16,6 +17,10 @@ public class UserPrincipal implements UserDetails {
 
 	public UserPrincipal(User user) {
 		this.user = user;
+	}
+
+	public UserPrincipal(Optional<User> user2) {
+		// TODO Auto-generated constructor stub
 	}
 
 	@Override

@@ -6,6 +6,7 @@ import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -24,9 +25,11 @@ import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/staff")
+@PreAuthorize("hasAnyRole('SUPER_ADMIN', 'ADMIN')")
 public class StaffController {
     @Autowired
     private StaffService service;
+    
 
     @GetMapping("/")
     public ResponseEntity<List<Staff>> allStaff(){
@@ -36,8 +39,8 @@ public class StaffController {
     }
 
     @GetMapping("/availablestaff")
-    public ResponseEntity<List<Staff>> availableStaff (@RequestParam Long jobId){
-      List<Staff> availableStaff = this.service.findAvailableStaff(jobId);
+    public ResponseEntity<List<Staff>> availableStaff (){
+      List<Staff> availableStaff = this.service.findAvailableStaff();
 
       return new ResponseEntity<List<Staff>>(availableStaff, HttpStatus.OK);
     }

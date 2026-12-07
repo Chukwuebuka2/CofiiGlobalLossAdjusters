@@ -6,6 +6,6 @@ public enum SystemRole {
 	ADMIN,
 	FINANCE,
 	FEILD_OFFICER,
-	LEAD_ADJUSTER
+	LEAD_ADJUSTER,
 
 }

@@ -7,6 +7,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -38,5 +39,8 @@ public class Staff {
   @OneToMany(mappedBy = "staff")
   @JsonIgnoreProperties("staff")
   private List<Job> jobs = new ArrayList<Job>();
+  
+  @Enumerated
+  private StaffStatus status;
 
 }

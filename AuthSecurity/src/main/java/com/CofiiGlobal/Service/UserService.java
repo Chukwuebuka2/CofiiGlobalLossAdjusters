@@ -1,5 +1,6 @@
 package com.CofiiGlobal.Service;
 
+import java.security.Principal;
 import java.security.SecureRandom;
 import java.util.Set;
 
@@ -8,10 +9,13 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.crypto.password4j.Argon2Password4jPasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import com.CofiiGlobal.Model.ChangePasswordRequest;
 import com.CofiiGlobal.Model.SystemRole;
 import com.CofiiGlobal.Model.User;
 import com.CofiiGlobal.Repository.UserRepo;
@@ -66,6 +70,21 @@ public class UserService {
 		else
 		// TODO Auto-generated method stub
 		return "Failed";
+	}
+
+	public void changePassword(ChangePasswordRequest request, String username) {
+		User user = repo.findByUsername(username).orElseThrow(() ->
+		new UsernameNotFoundException("Invalid Username"));
+		
+		if (!encode.matches(request.getOldPassword(), user.getPassword())) {
+			throw new IllegalArgumentException("Old Password is Incorrect"); 
+ 		}
+		
+		user.setPassword(encode.encode(request.getNewPassword()));
+		repo.save(user);
+		
+		// TODO Auto-generated method stub
+		
 	}
 
 }

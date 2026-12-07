@@ -11,6 +11,7 @@ import org.springframework.stereotype.Service;
 import com.DayspringRoyale.Model.Job;
 import com.DayspringRoyale.Model.Staff;
 import com.DayspringRoyale.Model.StaffDTO;
+import com.DayspringRoyale.Model.StaffStatus;
 import com.DayspringRoyale.Repository.StaffRepository;
 
 import jakarta.transaction.Transactional;
@@ -44,22 +45,8 @@ public class StaffService {
     return repository.findById(Staffid);
   }
 
-  public List<Staff> findAvailableStaff(Long jobId) {
-    List<Staff> allStaffs = this.all();
-    Optional<Job> maybeJob = this.jobService.findOne(jobId);
-
-    if(maybeJob.isEmpty())
-      throw new RuntimeException("This job doesn't exist");
-    
-    Job job = maybeJob.get();
-    LocalDate startDate = job.getStartDate();
-
-
-    List<Staff> availbleStaff = allStaffs.stream().filter(
-      staff -> staff.getJobs().stream().allMatch(j -> !j.getStartDate().isEqual(startDate))
-      ).toList();
-
-    return availbleStaff;
+  public List<Staff> findAvailableStaff() {
+   return repository.findByStatus(StaffStatus.Available);
   }
 }
 

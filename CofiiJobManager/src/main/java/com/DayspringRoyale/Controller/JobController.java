@@ -7,6 +7,7 @@ import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -29,6 +30,7 @@ import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/jobs")
+@PreAuthorize("hasAnyRole('SUPER_ADMIN', 'ADMIN')")
 public class JobController {
 
   @Autowired
@@ -43,7 +45,7 @@ public class JobController {
   }
 
   @PatchMapping("/{id}")
-  public ResponseEntity<Job> assignTemp(@PathVariable Long id, @Valid @RequestBody JobUpdateDTO data) {
+  public ResponseEntity<Job> assignStaff(@PathVariable Long id, @Valid @RequestBody JobUpdateDTO data) {
     Job updatedJob = this.service.updateJob(id, data);
 
     return new ResponseEntity<Job>(updatedJob, HttpStatus.OK);  
@@ -66,14 +68,16 @@ public class JobController {
 
     return new ResponseEntity<Job>(maybeJob.get(), HttpStatus.OK);
   }
-
+  
+  @PreAuthorize("isAuthenticated()")
   @GetMapping("/assignedJob")
-  public ResponseEntity<List<Job>> filterByTemps(@RequestParam boolean assigned){
+  public ResponseEntity<List<Job>> filterByStaff(@RequestParam boolean assigned){
     List<Job> filteredJobs = this.service.filter(assigned);
 
     return new ResponseEntity<>(filteredJobs, HttpStatus.OK);
   }
   
+  @PreAuthorize("hasRole('FEILD_OFFICER')")
   @PostMapping("/uploadDocuments")
   public List<String> uploadDocuments(@PathVariable int id, @RequestPart List<MultipartFile> documents){
 	 return service.uploadDocuments(id, documents);

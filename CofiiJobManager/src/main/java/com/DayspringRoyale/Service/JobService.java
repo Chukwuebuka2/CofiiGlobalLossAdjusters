@@ -51,7 +51,7 @@ public class JobService {
     Long tempId = data.getTemp();
 
     if (tempId != null)
-      assignTemp(newJob, tempId);
+      assignStaff(newJob, tempId);
 
     this.jobRepository.save(newJob);
     return newJob;
@@ -71,7 +71,7 @@ public class JobService {
 
     Long tempId = data.getTemp();
     if(tempId != null)
-      assignTemp(job, tempId);
+      assignStaff(job, tempId);
 
     String name = data.getName();
     String cleanedName;
@@ -116,8 +116,8 @@ public class JobService {
     return filteredJobs;
   }
 
-  private Job assignTemp(Job job, Long tempId) {
-    Staff staff = service.findOne(tempId).orElseThrow(() -> new RuntimeException("Staff not found"));
+  private Job assignStaff(Job job, Long staffId) {
+    Staff staff = service.findOne(staffId).orElseThrow(() -> new RuntimeException("Staff not found"));
     job.setStaff(staff);
     staff.getJobs().add(job);
 

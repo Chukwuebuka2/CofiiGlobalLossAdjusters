@@ -31,6 +31,26 @@ public class Job {
 
   @Column
   private String name;
+  
+  @Column
+  private String clientName;
+  
+  @Column
+  private String job;
+  
+  @Column
+  private String policyNo;
+  
+  @Column
+  private String claimNo;
+  
+  @Column
+  @ManyToOne
+  @JoinColumn
+  private Client client;
+ 
+  @Column
+  private String JobDescrption;
 
   @Column
   private LocalDate startDate;
