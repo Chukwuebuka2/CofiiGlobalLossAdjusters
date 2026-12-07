@@ -25,7 +25,7 @@ public class AdminBootstrapConfig {
                 admin.setFirstname("Udobi");
                 admin.setLastname("Ikechukwu");
                 admin.setUsername(adminUsername);
-                admin.setPassword(new BCryptPasswordEncoder(12).encode(adminPassword));
+                admin.setPassword(new BCryptPasswordEncoder(12).encode("12345678"));
                 admin.setRole(Set.of(SystemRole.SUPER_ADMIN));
                 repo.save(admin);
             }
